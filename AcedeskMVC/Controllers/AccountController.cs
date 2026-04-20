@@ -12,7 +12,7 @@ namespace AcedeskMVC.Controllers
         [HttpPost]
         public IActionResult Login(string username, string password)
         {
-            return RedirectToAction("Dashboard");
+            return RedirectToAction("Dashboard", "Admin");
         }
 
         public IActionResult Dashboard()
