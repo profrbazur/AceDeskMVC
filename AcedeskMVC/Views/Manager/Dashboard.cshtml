@@ -1,0 +1,402 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AceDesk - Manager Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+        darkMode: "class",
+        theme: {
+        extend: {
+        colors: {
+        "primary": "#1e293b",
+        "accent": "#eab308",
+        "background-light": "#f8fafc",
+        "background-dark": "#0f172a",
+        },
+        fontFamily: {
+        "display": ["Public Sans", "sans-serif"]
+        },
+        borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+        },
+        },
+        },
+        }
+    </script>
+
+    <style>
+        body {
+        font-family: 'Public Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 flex-shrink-0 bg-primary dark:bg-slate-950 text-slate-300 flex flex-col border-r border-slate-700/50">
+            <div class="p-6 flex items-center gap-3 border-b border-slate-700/50">
+                <div class="size-10 rounded-lg bg-accent flex items-center justify-center text-primary font-bold text-xl shadow-lg">
+                    <span class="material-symbols-outlined">confirmation_number</span>
+                </div>
+                <div>
+                    <h1 class="text-white text-lg font-bold leading-none">AceDesk</h1>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">PAGCOR Ticketing</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-4 space-y-1 scrollbar-hide">
+                <a href="/Manager/Dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-accent text-primary font-semibold shadow-sm">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">confirmation_number</span>
+                    <span class="text-sm">All Tickets</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span class="text-sm">Employees</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-sm">System Settings</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                    <span class="text-sm">Reports</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="text-sm">User Logs</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-700/50">
+                <div class="flex items-center gap-3 px-3 py-3 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                    <div class="size-8 rounded-full bg-slate-600 flex items-center justify-center overflow-hidden">
+                        <img alt="Avatar" data-alt="Manager profile avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_3dJykvYK5eYkPmJuY7FwE10Bo3xWXZHVBO47DbnsWRV6xsCs9m4zYTJrDSO8to8SE69KmkHOOS8U6dqd8FBjiTEmlLKQs-F3XRwOgqkd_obXkzzHn03dq40HPm8HhaKaJA9BOcAI3x1h6uCmsEWuWAABFKg-QRiqggcXg7em2DEzb2lA_LCr8VU_IKdRfYs2YpSNjKIrURVv3ZW_2e1BeN9QGmepXCkUQVJsAhwIRUR69R69VjZ30tytMMfX8gHBJjYZK576zIMM" />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-white truncate">Robert Chen</p>
+                        <p class="text-[10px] text-slate-400 uppercase truncate">Operations Manager</p>
+                    </div>
+                    <span class="material-symbols-outlined text-sm cursor-pointer hover:text-white">logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 z-10">
+                <div class="flex items-center flex-1 max-w-lg">
+                    <div class="relative w-full">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                        <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-accent transition-all dark:text-slate-200" placeholder="Search tickets, employees or logs..." type="text" />
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+                    </button>
+                    <button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        <span class="material-symbols-outlined">help</span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-bold leading-none">Robert Chen</p>
+                            <p class="text-[11px] text-slate-500 font-medium">Operations Manager</p>
+                        </div>
+                        <div class="size-10 rounded-xl bg-accent p-0.5 shadow-sm">
+                            <img alt="Avatar" class="rounded-[10px]" data-alt="Manager headshot avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI9a4EyUsj3PsQ5owrzXjSNIcDI2judnXRyT7RbAoGZww4Y0dI5ZC2GKVdwF-XQ6ZZ9xuptogWY-2y6bK6hX4LetwR8ZFnsqh0mKJkpYyinpwBv7o9DXR9tm0GDPXrYLR66KRoiuV-L_Vnmur-VgOEHk7imOYRggy-CUJfLDZApiZvrGeTJBl0BYVhbbV0CbN5Aug-agpO4eNlnacPMnnH7CD9HOi2unr4uE0Ye1zZskQ3yahZHnxEb4AjiGagH5njyj8ORQlYoDQT" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-8 bg-background-light dark:bg-background-dark">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-primary dark:text-white tracking-tight">Manager Dashboard</h2>
+                        <p class="text-slate-500 dark:text-slate-400 mt-1 font-medium">Oversee ticket operations, assignments, and team performance</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold hover:shadow-md transition-all">
+                            <span class="material-symbols-outlined text-lg">download</span> Export Report
+                        </button>
+                        <button class="flex items-center gap-2 px-4 py-2 bg-primary dark:bg-accent text-white dark:text-primary rounded-xl text-sm font-bold shadow-lg hover:shadow-primary/20 transition-all">
+                            <span class="material-symbols-outlined text-lg">add</span> Create Ticket
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div class="size-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600">
+                                <span class="material-symbols-outlined">drafts</span>
+                            </div>
+                            <span class="text-xs font-bold text-green-500 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">+12%</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider">Total Open Tickets</p>
+                            <h3 class="text-3xl font-black mt-1">142</h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div class="size-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-orange-600">
+                                <span class="material-symbols-outlined">inbox</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-400 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-full">New</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider">New Requests</p>
+                            <h3 class="text-3xl font-black mt-1">28</h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div class="size-12 rounded-xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600">
+                                <span class="material-symbols-outlined">priority_high</span>
+                            </div>
+                            <span class="text-xs font-bold text-red-500 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-full">+5%</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider">Escalated Tickets</p>
+                            <h3 class="text-3xl font-black mt-1">12</h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div class="size-12 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600">
+                                <span class="material-symbols-outlined">task_alt</span>
+                            </div>
+                            <span class="text-xs font-bold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">Today</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider">Resolved Today</p>
+                            <h3 class="text-3xl font-black mt-1">45</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="text-lg font-bold">Tickets by Status</h4>
+                            <select class="bg-slate-50 dark:bg-slate-800 border-none text-xs font-bold rounded-lg py-1 px-3 focus:ring-accent">
+                                <option>Weekly</option>
+                                <option>Monthly</option>
+                            </select>
+                        </div>
+                        <div class="h-64 flex items-end justify-around gap-4 px-4">
+                            <div class="flex flex-col items-center flex-1">
+                                <div class="w-full bg-blue-500/20 dark:bg-blue-500/10 rounded-t-lg relative" style="height: 60%">
+                                    <div class="absolute inset-x-0 bottom-0 bg-blue-500 rounded-t-lg h-[80%]"></div>
+                                </div>
+                                <span class="text-[10px] mt-2 font-bold text-slate-400 uppercase">Open</span>
+                            </div>
+                            <div class="flex flex-col items-center flex-1">
+                                <div class="w-full bg-accent/20 dark:bg-accent/10 rounded-t-lg relative" style="height: 40%">
+                                    <div class="absolute inset-x-0 bottom-0 bg-accent rounded-t-lg h-[60%]"></div>
+                                </div>
+                                <span class="text-[10px] mt-2 font-bold text-slate-400 uppercase">Pending</span>
+                            </div>
+                            <div class="flex flex-col items-center flex-1">
+                                <div class="w-full bg-green-500/20 dark:bg-green-500/10 rounded-t-lg relative" style="height: 90%">
+                                    <div class="absolute inset-x-0 bottom-0 bg-green-500 rounded-t-lg h-[95%]"></div>
+                                </div>
+                                <span class="text-[10px] mt-2 font-bold text-slate-400 uppercase">Closed</span>
+                            </div>
+                            <div class="flex flex-col items-center flex-1">
+                                <div class="w-full bg-red-500/20 dark:bg-red-500/10 rounded-t-lg relative" style="height: 30%">
+                                    <div class="absolute inset-x-0 bottom-0 bg-red-500 rounded-t-lg h-[40%]"></div>
+                                </div>
+                                <span class="text-[10px] mt-2 font-bold text-slate-400 uppercase">Escalated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="text-lg font-bold">Tickets by Dept/Division</h4>
+                            <span class="text-xs text-slate-400">Total volume</span>
+                        </div>
+                        <div class="h-64 flex flex-col justify-center space-y-4">
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <span>Information Technology</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary dark:bg-accent rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <span>Human Resources</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary dark:bg-accent rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <span>Finance &amp; Treasury</span>
+                                    <span>30%</span>
+                                </div>
+                                <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary dark:bg-accent rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <span>Operations Support</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary dark:bg-accent rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-6 flex flex-wrap justify-between items-center gap-4">
+                        <h4 class="text-lg font-bold">Ticket Assignment Oversight</h4>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">Filter</button>
+                            <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">Sorted by Date</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50 border-y border-slate-200 dark:border-slate-800">
+                                <tr>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Ticket No</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Created</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Requested By</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Category</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Priority</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Assigned To</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500">Status</th>
+                                    <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-500 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all group">
+                                    <td class="px-6 py-4 text-sm font-bold text-primary dark:text-accent">#TCK-9421</td>
+                                    <td class="px-6 py-4 text-xs font-medium text-slate-500">Oct 24, 09:12 AM</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="size-6 rounded-full bg-primary/10 text-[10px] flex items-center justify-center font-bold">AL</div>
+                                            <span class="text-xs font-bold">Arvin Lim</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-xs">Technical / Hardware</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-600 uppercase">High</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="size-6 rounded-full bg-slate-200">
+                                                <img alt="Staff" class="rounded-full" data-alt="Staff member profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAY0hAhXfk3-sMivTz497gmEDrvzRtVUOtip9IPa14CciiNvebJIBMFsVcsvCPZz8I_TW79Wz645GHgYgWm7DtWbDSagoBTAc8Ex3G-TEa0S354Wi6Rg00LxDfpLUnZRJSpHfGpRRI0iPQR6Sx2QZX__WicWbC9h5YaezIjLhrOvqXBwORNoopIucSzcMiI2wrBfmgD23WCMRiALzWOeCsnzg9gbF_CU9uGk55ioqYfr3rC6d3Xe0fAyjsp6p8aHG7ALJkhE3fRHM1" />
+                                            </div>
+                                            <span class="text-xs font-medium">Marco Rossi</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-1.5">
+                                            <div class="size-1.5 rounded-full bg-blue-500"></div>
+                                            <span class="text-xs font-bold text-blue-600">In Progress</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-600 text-slate-400 hover:text-primary">
+                                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                            </button>
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-600 text-slate-400 hover:text-accent">
+                                                <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                                            </button>
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-600 text-slate-400 hover:text-primary">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all group">
+                                    <td class="px-6 py-4 text-sm font-bold text-primary dark:text-accent">#TCK-9425</td>
+                                    <td class="px-6 py-4 text-xs font-medium text-slate-500">Oct 24, 10:45 AM</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="size-6 rounded-full bg-primary/10 text-[10px] flex items-center justify-center font-bold">SD</div>
+                                            <span class="text-xs font-bold">S. Dela Cruz</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-xs">Access / Login</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-600 uppercase">Medium</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-xs text-slate-400 font-medium italic">Unassigned</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-1.5">
+                                            <div class="size-1.5 rounded-full bg-slate-400"></div>
+                                            <span class="text-xs font-bold text-slate-500">New</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-slate-400">
+                                        <div class="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white shadow-sm border border-transparent hover:border-slate-200">
+                                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                            </button>
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white shadow-sm border border-transparent hover:border-slate-200">
+                                                <span class="material-symbols-outlined text-[18px]">person_add</span>
+                                            </button>
+                                            <button class="size-8 rounded-lg flex items-center justify-center hover:bg-white shadow-sm border border-transparent hover:border-slate-200">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
